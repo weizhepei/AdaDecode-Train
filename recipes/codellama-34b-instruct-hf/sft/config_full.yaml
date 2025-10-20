@@ -1,0 +1,57 @@
+# Model arguments
+model_name_or_path: meta-llama/CodeLlama-34b-Instruct-hf
+model_revision: main
+torch_dtype: bfloat16
+# use_flash_attention_2: true
+attn_implementation: flash_attention_2
+
+# Data training arguments
+"chat_template": "{% if messages[0]['role'] == 'system' %}{% set loop_messages = messages[1:] %}{% set system_message = messages[0]['content'] %}{% else %}{% set loop_messages = messages %}{% set system_message = false %}{% endif %}{% for message in loop_messages %}{% if (message['role'] == 'user') != (loop.index0 % 2 == 0) %}{{ raise_exception('Conversation roles must alternate user/assistant/user/assistant/...') }}{% endif %}{% if loop.index0 == 0 and system_message != false %}{% set content = '<<SYS>>\\n' + system_message + '\\n<</SYS>>\\n\\n' + message['content'] %}{% else %}{% set content = message['content'] %}{% endif %}{% if message['role'] == 'user' %}{{ bos_token + '[INST] ' + content | trim + ' [/INST]' }}{% elif message['role'] == 'assistant' %}{{ ' '  + content | trim + ' ' + eos_token }}{% endif %}{% endfor %}",
+dataset_mixer:
+  # HuggingFaceH4/ultrachat_200k: 1.0 
+  # princeton-nlp/llama3-ultrafeedback: 1.0
+  # /scratch/gpfs/DANQIC/ym0081/hf_cache/princeton-nlp-llama3-ultrafeedback: 1.0
+  # meng-lab/Llama-3.1-8B-Instruct-ultrafeedback: 1.0
+  # /scratch/gpfs/DANQIC/ym0081/PipeDec/datasets/Llama-3.1-8B-Instruct-ultrafeedback: 1.0
+  meng-lab/CodeLlama-34B-Instruct-xsum: 1.0
+  meng-lab/CodeLlama-34B-Instruct-gsm8k: 1.0
+  meng-lab/CodeLlama-34B-Instruct-mbpp-humaneval: 1.0
+dataset_splits:
+- train # train / train_sft
+- test # test / test_sft
+preprocessing_num_workers: 32
+
+# SFT trainer config
+bf16: true
+do_eval: true
+evaluation_strategy: steps
+eval_steps: 200
+gradient_accumulation_steps: 32 # 16 for 8 GPUS; 32 for 4 GPUs; 64 for 2 GPUs; 128 for 1 GPU
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: False
+hub_model_id: CodeLlama-34b-Instruct-sft
+hub_strategy: every_save
+learning_rate: 5.0e-03 # learning rate
+log_level: info
+logging_steps: 5  
+logging_strategy: steps
+lr_scheduler_type: cosine
+max_seq_length: 2048
+max_steps: -1
+num_train_epochs: 50 # epochs
+output_dir: /p/llmresearch/tqf5qb/projects/PipeDec/checkpoint/new-CodeLlama-34b-Instruct-sft-5e-3-epoch-50-norm
+run_name: new-CodeLlama-34b-Instruct-sft-5e-3-epoch-50-norm
+overwrite_output_dir: true
+per_device_eval_batch_size: 2
+per_device_train_batch_size: 1 # 
+push_to_hub: false
+remove_unused_columns: true
+save_strategy: "no"
+save_steps: 100
+save_total_limit: 1
+seed: 42
+warmup_ratio: 0.1
+dataset_num_proc: 32
+report_to:
+- wandb

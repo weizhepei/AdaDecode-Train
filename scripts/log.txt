@@ -1,0 +1,21 @@
+Loading model meng-lab/llama_3.1_8b_instruct_lr_5e-3_epoch_50...
+device map: {'': 0}
+inputs: torch.Size([1, 164])
+Generation time (model.generate): 2.0516204833984375s
+Generation time (model.generate): 1.510585069656372s
+Average time: 1.511s ± 0.0s
+Number of new tokens: 48
+Number of early exit tokens: 47, Ratio: 97.91666666666667%
+Verification Success Rate (33 tokens): 70.2127659574468%
+Inference time per token (ms/t): 31.47063155968984
+# of tokens per second (t/s): 31.775657190206562
+outputs: odict_keys(['sequences', 'hidden_states', 'past_key_values', 'early_exit_cnt', 'success_verify_cnt'])
+sequences shape: torch.Size([1, 212])
+len of generated tokens: torch.Size([48])
+Prompt: '<|begin_of_text|><|start_header_id|>user<|end_header_id|>\n\nSummarize the following article in one sentence: The 33-year-old former Scotland Under-21 cap, who arrived from Yeovil Town in 2012, has signed until May 2017, with a further one-year option.\nMacLean has scored 11 goals in 23 games for the Premiership outfit this season.\nHe started out with Ranges and also spells with Scunthorpe United, Sheffield Wednesday, Cardiff City, Plymouth Argyle, Aberdeen, Oxford United and Cheltenham Town.\nMeanwhile, St Johnstone have sent two youth players on loan for the rest of the season, with  defender Neil Martyniuk joining Montrose in League Two and striker Greg Kerr spending time with Whitehill Welfare in the Lowland League.<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n'
+Generated text: 'St Johnstone has signed 33-year-old striker Steven MacLean to a contract extension until May 2018, with the option of a further year, after a successful season in which he scored 11 goals in 23 games.'
+
+Average time: 1.506s ± 0.329s, Total time: 1505.98s
+Average num of new tokens: 50.931 ± 10.193, Total num of new tokens: 50931
+Inference time per token (ms/t): 29.569034477548914
+# of tokens per second (t/s): 33.81916310995129

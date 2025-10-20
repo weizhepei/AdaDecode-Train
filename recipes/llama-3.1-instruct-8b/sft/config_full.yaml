@@ -1,0 +1,52 @@
+# Model arguments
+model_name_or_path: meta-llama/Llama-3.1-8B-Instruct
+model_revision: main
+torch_dtype: bfloat16
+# use_flash_attention_2: true
+attn_implementation: flash_attention_2
+
+# Data training arguments
+chat_template: "{% set loop_messages = messages %}{% for message in loop_messages %}{% set content = '<|start_header_id|>' + message['role'] + '<|end_header_id|>\n\n'+ message['content'] | trim + '<|eot_id|>' %}{% if loop.index0 == 0 %}{% set content = bos_token + content %}{% endif %}{{ content }}{% endfor %}{% if add_generation_prompt %}{{ '<|start_header_id|>assistant<|end_header_id|>\n\n' }}{% endif %}"
+dataset_mixer:
+  # meng-lab/Llama-3.1-8B-Instruct-xsum: 1.0
+  # meng-lab/Llama-3.1-8B-Instruct-gsm8k: 1.0
+  meng-lab/Llama-3.1-8B-Instruct-humaneval: 1.0
+dataset_splits:
+- train # train / train_sft
+- test # test / test_sft
+preprocessing_num_workers: 32
+
+# SFT trainer config
+bf16: true
+do_eval: true
+evaluation_strategy: steps
+eval_steps: 200
+gradient_accumulation_steps: 32 # 16 for 8 GPUS; 32 for 4 GPUs; 64 for 2 GPUs
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: False
+hub_model_id: Llama-3.1-8B-Instruct-sft
+hub_strategy: every_save
+learning_rate: 5.0e-03 # learning rate
+log_level: info
+logging_steps: 5  
+logging_strategy: steps
+lr_scheduler_type: cosine
+max_seq_length: 2048
+max_steps: -1
+num_train_epochs: 100 # 50 epochs
+output_dir: /p/llmresearch/tqf5qb/projects/AdaDecode-Train/checkpoint/Llama-3.1-8B-Instruct-sft-5e-3-epoch-100-human-eval-final
+run_name: Llama-3.1-8B-Instruct-sft-5e-3-epoch-100-human-eval-final
+overwrite_output_dir: true
+per_device_eval_batch_size: 2
+per_device_train_batch_size: 1 # 
+push_to_hub: false
+remove_unused_columns: true
+save_strategy: "no"
+save_steps: 100
+save_total_limit: 1
+seed: 42
+warmup_ratio: 0.1
+dataset_num_proc: 32
+report_to:
+- wandb
